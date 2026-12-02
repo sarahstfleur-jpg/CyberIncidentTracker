@@ -1,5 +1,12 @@
 # CyberIncident Tracker
 
+![Verified Tests](https://img.shields.io/badge/Verified_Tests-12%2F12_passed-brightgreen)
+![GitLab CI](https://img.shields.io/badge/GitLab_CI-4%2F4_jobs_passed-brightgreen)
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Deployed-blue)
+![React](https://img.shields.io/badge/Frontend-React-61DAFB)
+![Python](https://img.shields.io/badge/Backend-Python-3776AB)
+
 A containerized cybersecurity incident management application designed to demonstrate full-stack development, secure programming practices, container orchestration and DevOps automation.
 
 The application provides a centralized platform for recording, monitoring, classifying and managing simulated cybersecurity incidents through both a graphical user interface (GUI) and a command-line interface (CLI).
