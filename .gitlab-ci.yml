@@ -1,0 +1,35 @@
+stages:
+  - test
+  - build
+
+backend-tests:
+  stage: test
+  image: python:3.13-slim
+  before_script:
+    - pip install --no-cache-dir -r backend/requirements.txt
+  script:
+    - python -m pytest tests/ -v --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+frontend-lint:
+  stage: test
+  image: node:24-alpine
+  script:
+    - cd frontend
+    - npm ci
+    - npm run lint
+
+frontend-build:
+  stage: build
+  image: node:24-alpine
+  script:
+    - cd frontend
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 7 days
