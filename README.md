@@ -1,7 +1,5 @@
 # CyberIncident Tracker
 
-![Pipeline Status](https://gitlab.com/student-group3651649/cyberincidenttracker/badges/main/pipeline.svg)
-
 A containerized cybersecurity incident management application designed to demonstrate full-stack development, secure programming practices, container orchestration and DevOps automation.
 
 The application provides a centralized platform for recording, monitoring, classifying and managing simulated cybersecurity incidents through both a graphical user interface (GUI) and a command-line interface (CLI).
