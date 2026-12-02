@@ -1,93 +1,338 @@
-# CyberIncidentTracker
+# CyberIncident Tracker
 
+![Pipeline Status](https://gitlab.com/student-group3651649/cyberincidenttracker/badges/main/pipeline.svg)
 
+A containerized cybersecurity incident management application designed to demonstrate full-stack development, secure programming practices, container orchestration and DevOps automation.
 
-## Getting started
+The application provides a centralized platform for recording, monitoring, classifying and managing simulated cybersecurity incidents through both a graphical user interface (GUI) and a command-line interface (CLI).
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Features
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Interactive React dashboard with real-time statistics upon data refresh
+- Incident reporting and severity classification
+- Incident search and filtering
+- Incident lifecycle management: Open, Investigating and Resolved
+- Python command-line interface
+- RESTful API with FastAPI
+- Persistent SQLite database
+- Input validation and parameterized SQL queries
+- Docker containerization
+- Kubernetes orchestration, health probes and persistent storage
+- Automated testing and container builds through GitLab CI
 
-## Add your files
+## Technology Stack
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+| Component | Technology |
+|---|---|
+| Frontend | React, JavaScript, HTML, CSS, Vite |
+| Backend | Python, FastAPI, Uvicorn |
+| Database | SQLite |
+| CLI | Python, argparse, Requests |
+| Web Server | Nginx |
+| Containerization | Docker, Docker Compose |
+| Orchestration | Kubernetes, Minikube |
+| DevOps | GitLab CI |
+| Testing | Pytest, Oxlint |
+| Development Environment | Kali Linux, VirtualBox |
+| Version Control | Git, GitLab |
 
+## Application Screenshots
+
+### React Dashboard
+
+The graphical interface provides incident statistics, severity indicators, search functionality and incident status management.
+
+![React Dashboard](docs/screenshots/dashboard.png)
+
+### Command-Line Interface
+
+The Python CLI communicates with the same REST API as the graphical interface, allowing incidents to be managed directly from a terminal.
+
+![Command-Line Interface](docs/screenshots/cli.png)
+
+### Kubernetes Deployment
+
+The frontend and backend run as separate Kubernetes deployments with internal services, health probes and persistent database storage.
+
+![Kubernetes Deployment](docs/screenshots/kubernetes.png)
+
+### GitLab Continuous Integration
+
+The automated pipeline validates the backend, checks frontend code quality and builds the application and its Docker images.
+
+![GitLab Pipeline](docs/screenshots/pipeline.png)
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    User[User] --> GUI[React GUI]
+    User --> CLI[Python CLI]
+    GUI --> Nginx[Nginx Reverse Proxy]
+    Nginx --> API[FastAPI REST API]
+    CLI --> API
+    API --> DB[(SQLite Database)]
+    DB --- PVC[Persistent Volume Claim]
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/student-group3651649/cyberincidenttracker.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.com/student-group3651649/cyberincidenttracker/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+The application follows a layered architecture that separates the presentation layer, application logic and data persistence. Both user interfaces communicate with a shared REST API, ensuring consistent access to incident records.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Prerequisites
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- Git
+- Python 3.13
+- Docker
+- Docker Compose
+- Kubernetes CLI (kubectl)
+- Minikube
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Clone the Repository
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```bash
+git clone https://gitlab.com/student-group3651649/cyberincidenttracker.git
+cd cyberincidenttracker
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Run with Docker Compose
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```bash
+docker compose up --build -d
+docker compose ps
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Access the application:
 
-## License
-For open source projects, say how it is licensed.
+- Dashboard: http://localhost:8080
+- API documentation: http://localhost:8000/docs
+- API health check: http://localhost:8000/api/health
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Stop the application:
+
+```bash
+docker compose down
+```
+
+Incident records are preserved in a Docker named volume.
+
+## Kubernetes Deployment
+
+Stop Docker Compose before starting the Kubernetes deployment to avoid port conflicts.
+
+```bash
+docker compose down
+minikube start --driver=docker --cpus=2 --memory=4096
+```
+
+Build the application images:
+
+```bash
+docker compose build
+```
+
+Load the images into Minikube:
+
+```bash
+minikube image load cyberincident-backend:1.0
+minikube image load cyberincident-frontend:1.0
+```
+
+Deploy the application:
+
+```bash
+kubectl apply -f k8s/
+kubectl rollout status deployment/backend
+kubectl rollout status deployment/frontend
+```
+
+Verify the deployment:
+
+```bash
+kubectl get deployments
+kubectl get pods
+kubectl get services
+kubectl get pvc
+```
+
+Expose the frontend and backend using separate terminals:
+
+```bash
+kubectl port-forward service/frontend 8080:80
+```
+
+```bash
+kubectl port-forward service/backend 8000:8000
+```
+
+The application is available at http://localhost:8080.
+
+The Kubernetes deployment uses a Persistent Volume Claim to preserve SQLite records across backend pod replacements.
+
+## Command-Line Interface
+
+Create a Python virtual environment and install the dependencies:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r backend/requirements.txt
+```
+
+Check API availability:
+
+```bash
+python cli.py health
+```
+
+List incidents:
+
+```bash
+python cli.py list
+```
+
+Create an incident:
+
+```bash
+python cli.py add \
+  --title "Suspicious email attachment" \
+  --description "Simulated phishing incident" \
+  --category "Phishing" \
+  --severity "High"
+```
+
+View incident details:
+
+```bash
+python cli.py view 1
+```
+
+Update incident status:
+
+```bash
+python cli.py update 1 --status Investigating
+```
+
+## REST API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Check API availability |
+| GET | /api/incidents | Retrieve all incidents |
+| GET | /api/incidents/{id} | Retrieve a specific incident |
+| POST | /api/incidents | Create an incident |
+| PATCH | /api/incidents/{id} | Update incident status |
+
+Interactive API documentation is available through FastAPI Swagger UI at http://localhost:8000/docs.
+
+## Automated Testing
+
+Run the backend test suite:
+
+```bash
+python -m pytest tests/ -v
+```
+
+The project includes 12 automated tests covering:
+
+- API availability
+- Empty database handling
+- Incident creation and retrieval
+- Incident status updates
+- Invalid severity and status values
+- Missing incident handling
+- Required field validation
+- SQL injection input handling
+
+All 12 automated backend tests passed during local and GitLab CI execution.
+
+## DevOps Pipeline
+
+```mermaid
+flowchart TD
+    Push[Git Push] --> Tests[Backend Tests]
+    Push --> Lint[Frontend Lint]
+    Tests --> Build[Build Stage]
+    Lint --> Build
+    Build --> React[React Production Build]
+    Build --> Docker[Docker Image Builds]
+    React --> Success[Pipeline Passed]
+    Docker --> Success
+```
+
+The GitLab CI pipeline consists of four automated jobs:
+
+| Job | Purpose |
+|---|---|
+| backend-tests | Execute automated API and security regression tests |
+| frontend-lint | Validate frontend code quality |
+| frontend-build | Generate production frontend artifacts |
+| docker-build | Build frontend and backend Docker images |
+
+All four pipeline jobs successfully passed.
+
+The pipeline automates continuous integration and container builds. Kubernetes deployment is performed manually.
+
+## Security and Reliability
+
+- Parameterized SQL queries
+- Server-side input validation
+- Restricted incident severity and status values
+- Nginx security headers
+- Kubernetes readiness and liveness probes
+- Container resource limits
+- Persistent database storage
+- Automated backend pod replacement
+- Automated security regression testing
+
+## Project Structure
+
+```text
+CyberIncidentTracker/
+├── backend/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── frontend/
+│   ├── src/
+│   ├── nginx.conf
+│   └── Dockerfile
+├── k8s/
+│   ├── backend-deployment.yaml
+│   ├── backend-service.yaml
+│   ├── frontend-deployment.yaml
+│   ├── frontend-service.yaml
+│   └── pvc.yaml
+├── tests/
+│   └── test_api.py
+├── docs/
+│   └── screenshots/
+├── cli.py
+├── compose.yaml
+├── .gitlab-ci.yml
+└── README.md
+```
+
+## Future Improvements
+
+- User authentication and role-based access control
+- Incident audit logging
+- Incident reporting and export functionality
+- Database backup and recovery procedures
+- Container registry integration
+- Automated Kubernetes deployment
+- Expanded frontend and integration testing
+
+## Disclaimer
+
+This project is an educational cybersecurity software development prototype. All demonstrated incidents are fictional. The application is intended for local development and demonstration, not production use or the storage of sensitive investigative information.
+
+## Author
+
+Sarah St-Fleur
+
+Cybersecurity student at Carleton University
+
+Developed as a personal project to strengthen practical skills in cybersecurity software development, full-stack engineering, containerization and DevOps.
