@@ -33,3 +33,17 @@ frontend-build:
     paths:
       - frontend/dist/
     expire_in: 7 days
+docker-build:
+  stage: build
+  image: docker:28-cli
+  services:
+    - name: docker:28-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - docker info
+    - docker build -t cyberincident-backend:$CI_COMMIT_SHORT_SHA -f backend/Dockerfile .
+    - docker build -t cyberincident-frontend:$CI_COMMIT_SHORT_SHA ./frontend
+    - docker images
